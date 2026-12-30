@@ -1,0 +1,29 @@
+/* Ergänzungen zu Graphite, nur aus Tokens gebaut. */
+body { margin: 0; min-height: 100vh; }
+[hidden] { display: none !important; }
+a { color: var(--accent); text-underline-offset: 3px; }
+.app-bar { position: sticky; top: 0; z-index: 2; padding: 0 var(--space-4); }
+.app-h { margin: 0; }
+.app-main { max-width: 1080px; margin: 0 auto; padding: var(--space-6) var(--space-4); }
+.app-main .gr-banner { margin-bottom: var(--space-4); }
+.app-setup { max-width: 480px; margin: var(--space-6) auto; }
+.app-verify { border-top: 1px solid var(--border); }
+.app-work { gap: var(--space-4); }
+.app-target { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3) var(--space-2); }
+.app-grow { flex: 1 1 280px; }
+.app-full { flex-basis: 100%; }
+.app-progress { height: 4px; background: var(--surface-alt); }
+.app-progress > div { height: 100%; width: 0; background: var(--accent); }
+.app-problems { max-height: 260px; }
+.app-problems td:nth-child(2) { max-width: 420px; }
+.app-problems td:nth-child(3) { white-space: normal; padding-block: 5px; }
+#tree td:first-child { width: 60%; max-width: 0; }
+#tree .gr-check { max-width: 100%; padding-left: calc(var(--depth, 0) * 20px); }
+#tree .gr-check > span { overflow: hidden; text-overflow: ellipsis; }
+#tree .gr-icon { color: var(--text-muted); }
+.app-folder { font-weight: 500; }
+@media (max-width: 600px) { #tree td:first-child { min-width: 180px; } .app-main { padding: var(--space-4) var(--space-2); } }
+.app-notice { margin-top: var(--space-8); }
+.app-notice p { max-width: var(--measure); margin: 0 0 var(--space-2); }
+.app-notice summary { cursor: pointer; margin-bottom: var(--space-2); }
+.app-notice summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }

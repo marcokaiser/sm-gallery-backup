@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sm-gallery-backup</title>
+<script>const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/graphite/tokens.css">
+<link rel="stylesheet" href="/graphite/graphite.css">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body class="gr-root">
+<div class="gr-toolbar app-bar">
+  <span class="gr-panel__title app-title">sm-gallery-backup</span>
+  <span id="user" class="gr-muted"></span>
+  <button id="disconnect" class="gr-btn gr-btn--ghost gr-btn--sm" hidden>Konto trennen</button>
+  <span class="gr-toolbar__sep"></span>
+  <button id="theme" class="gr-btn gr-btn--ghost gr-btn--sm gr-btn--icon" title="Hell oder dunkel" aria-label="Hell oder dunkel"></button>
+</div>
+
+<main class="app-main">
+  <div id="message" role="status"></div>
+
+  <section id="setup" class="gr-panel app-setup" hidden>
+    <header class="gr-panel__head"><h1 class="gr-panel__title app-h">SmugMug-Konto verbinden</h1></header>
+    <form id="keys" class="gr-panel__body gr-stack">
+      <div>Du brauchst einmalig einen API-Schlüssel. <a href="https://api.smugmug.com/api/developer/apply" target="_blank" rel="noopener">Schlüssel bei SmugMug beantragen</a></div>
+      <div class="gr-field"><label class="gr-field__label" for="key">API-Schlüssel</label>
+        <input id="key" class="gr-input gr-mono" autocomplete="off" spellcheck="false" required></div>
+      <div class="gr-field"><label class="gr-field__label" for="secret">API-Secret</label>
+        <input id="secret" type="password" class="gr-input gr-mono" autocomplete="off" required aria-describedby="secret-hint">
+        <div id="secret-hint" class="gr-field__hint">Bleibt auf diesem Rechner. Die App darf nur lesen.</div></div>
+      <div><button class="gr-btn gr-btn--primary">Freigabe anfordern</button></div>
+    </form>
+    <form id="verify" class="gr-panel__body gr-stack app-verify" hidden>
+      <div><a id="authorize" target="_blank" rel="noopener">Freigabeseite von SmugMug öffnen</a>, Zugriff erlauben und den angezeigten Code innerhalb von 5 Minuten hier eintragen.</div>
+      <div class="gr-field"><label class="gr-field__label" for="code">Code von SmugMug</label>
+        <input id="code" class="gr-input gr-mono" autocomplete="one-time-code" required></div>
+      <div><button class="gr-btn gr-btn--primary">Konto verbinden</button></div>
+    </form>
+  </section>
+
+  <div id="work" class="gr-stack app-work" hidden>
+    <section class="gr-panel">
+      <form id="download" class="gr-panel__body app-target">
+        <div class="gr-field app-grow"><label class="gr-field__label" for="target">Zielordner</label>
+          <input id="target" class="gr-input gr-mono" spellcheck="false"></div>
+        <button id="scan" type="button" class="gr-btn"></button>
+        <button id="start" class="gr-btn gr-btn--primary"></button>
+        <button id="stop" type="button" class="gr-btn"></button>
+        <label class="gr-check app-full"><input id="videos" type="checkbox">Bei Videos ohne Original die größte verfügbare Fassung laden</label>
+      </form>
+    </section>
+
+    <section id="progress" class="gr-panel" hidden>
+      <div class="gr-panel__body gr-panel__body--flush"><div id="stats" class="gr-stats"></div></div>
+      <div id="bar" class="app-progress" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="100"><div></div></div>
+      <footer id="rate" class="gr-panel__foot gr-num"></footer>
+    </section>
+
+    <section id="problems" class="gr-panel" hidden>
+      <header class="gr-panel__head"><h2 class="gr-panel__title app-h" id="problems-title"></h2></header>
+      <div class="gr-panel__body gr-panel__body--flush gr-tablewrap app-problems"><table class="gr-table">
+        <thead><tr><th>Status</th><th>Datei</th><th>Grund</th></tr></thead><tbody id="problem-rows"></tbody></table></div>
+    </section>
+
+    <section class="gr-panel">
+      <header class="gr-panel__head"><h2 class="gr-panel__title app-h">Galerien</h2><span id="summary" class="gr-muted gr-num"></span></header>
+      <div class="gr-panel__body gr-panel__body--flush">
+        <div id="empty" class="gr-empty"></div>
+        <div class="gr-tablewrap" id="tree" hidden><table class="gr-table">
+          <thead><tr><th><label class="gr-check"><input id="all" type="checkbox">Name</label></th><th>Status</th><th class="gr-right">Dateien</th><th class="gr-right">Größe</th></tr></thead>
+          <tbody id="rows"></tbody></table></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="app-notice t-small gr-muted">
+    <p>Inoffizielle Anwendung zur Nutzung mit SmugMug. Sie stammt nicht von SmugMug und wird von SmugMug weder unterstützt noch empfohlen.</p>
+    <details><summary>Datenschutz</summary>
+      <p>Die App läuft nur auf diesem Rechner. Ihre Entwickler erhalten keine Daten, es gibt weder Nutzungsstatistik noch Werbung.</p>
+      <p>Zugangsdaten und Kontoname liegen unverschlüsselt in <span class="gr-mono">.sm-gallery-backup/config.json</span> in deinem Benutzerordner. „Konto trennen“ löscht sie dort. Welche Dateien geladen sind, steht in <span class="gr-mono">.sm-gallery-backup.jsonl</span> im Zielordner.</p>
+      <p>Verbindungen gehen an SmugMug für Anmeldung und Downloads und an Google Fonts für die Schriften dieser Seite. Beide erfahren dabei deine IP-Adresse.</p>
+    </details>
+  </footer>
+</main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+/* Graphite tokens. Theme: data-theme="light|dark" on <html>; without it, follows the OS. */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f7f8;
+  --surface: #ffffff;
+  --surface-alt: #f2f2f4;
+  --surface-hover: #ebebee;
+  --border: #e4e4e8;
+  --border-strong: #86868f;
+  --text: #17171a;
+  --text-muted: #5b5b64;
+  --text-disabled: #a9a9b1;
+  --accent: #0a6e7d;
+  --accent-hover: #075966;
+  --on-accent: #ffffff;
+  --accent-subtle: #e1f1f3;
+  --focus: var(--accent);
+  --selection: #cbe7eb;
+  --success: #17784a;
+  --success-subtle: #e2f2e9;
+  --warning: #8a5b00;
+  --warning-subtle: #faefd9;
+  --danger: #bf342a;
+  --danger-subtle: #fae6e4;
+  --on-danger: #ffffff;
+  --overlay: rgba(15, 16, 18, 0.32);
+  --chart-1: var(--accent);
+  --chart-2: #c27c12;
+  --chart-3: #5566c4;
+  --chart-4: #b84a76;
+  --chart-5: #86868f;
+  --chart-grid: var(--border);
+  --shadow-popover: 0 4px 12px rgba(15, 16, 18, 0.08), 0 0 0 1px rgba(15, 16, 18, 0.06);
+  --shadow-dialog: 0 16px 48px rgba(15, 16, 18, 0.16), 0 0 0 1px rgba(15, 16, 18, 0.06);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1012;
+  --surface: #16171a;
+  --surface-alt: #1c1d21;
+  --surface-hover: #232429;
+  --border: #26282d;
+  --border-strong: #6a6d75;
+  --text: #ececef;
+  --text-muted: #a2a4ac;
+  --text-disabled: #4f5157;
+  --accent: #4cc4d4;
+  --accent-hover: #72d3e0;
+  --on-accent: #082a30;
+  --accent-subtle: #10292e;
+  --focus: var(--accent);
+  --selection: #1c4a52;
+  --success: #4cc38a;
+  --success-subtle: #11281d;
+  --warning: #e0a63a;
+  --warning-subtle: #2b2312;
+  --danger: #f0746b;
+  --danger-subtle: #311a19;
+  --on-danger: #2a0b09;
+  --overlay: rgba(0, 0, 0, 0.6);
+  --chart-1: var(--accent);
+  --chart-2: #e5a940;
+  --chart-3: #8f9cec;
+  --chart-4: #e88aae;
+  --chart-5: #7a7d86;
+  --chart-grid: var(--border);
+  --shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-dialog: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f1012;
+    --surface: #16171a;
+    --surface-alt: #1c1d21;
+    --surface-hover: #232429;
+    --border: #26282d;
+    --border-strong: #6a6d75;
+    --text: #ececef;
+    --text-muted: #a2a4ac;
+    --text-disabled: #4f5157;
+    --accent: #4cc4d4;
+    --accent-hover: #72d3e0;
+    --on-accent: #082a30;
+    --accent-subtle: #10292e;
+    --focus: var(--accent);
+    --selection: #1c4a52;
+    --success: #4cc38a;
+    --success-subtle: #11281d;
+    --warning: #e0a63a;
+    --warning-subtle: #2b2312;
+    --danger: #f0746b;
+    --danger-subtle: #311a19;
+    --on-danger: #2a0b09;
+    --overlay: rgba(0, 0, 0, 0.6);
+    --chart-1: var(--accent);
+    --chart-2: #e5a940;
+    --chart-3: #8f9cec;
+    --chart-4: #e88aae;
+    --chart-5: #7a7d86;
+    --chart-grid: var(--border);
+    --shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    --shadow-dialog: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+  --radius-full: 999px;
+  --control-sm: 24px;
+  --control-md: 28px;
+  --control-lg: 32px;
+  --row: 30px;
+  --icon-sm: 14px;
+  --icon-md: 16px;
+  --sidebar: 232px;
+  --measure: 68ch;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-serif: "Source Serif 4", Charter, Georgia, serif;
+}
+/* Type styles */
+.t-display { font-family: var(--font-sans); font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
+.t-title { font-family: var(--font-sans); font-size: 16px; line-height: 22px; font-weight: 600; }
+.t-heading { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 600; }
+.t-body { font-family: var(--font-sans); font-size: 13px; line-height: 20px; font-weight: 400; }
+.t-body-strong { font-family: var(--font-sans); font-size: 13px; line-height: 20px; font-weight: 500; }
+.t-small { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 400; }
+.t-label { font-family: var(--font-sans); font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+.t-metric { font-family: var(--font-sans); font-size: 24px; line-height: 28px; font-weight: 500; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.t-code { font-family: var(--font-mono); font-size: 12px; line-height: 18px; font-weight: 400; }
+.t-code-block { font-family: var(--font-mono); font-size: 12.5px; line-height: 20px; font-weight: 400; }
+.t-prose-h1 { font-family: var(--font-serif); font-size: 30px; line-height: 38px; font-weight: 600; letter-spacing: -0.01em; }
+.t-prose-h2 { font-family: var(--font-serif); font-size: 21px; line-height: 30px; font-weight: 600; }
+.t-prose-body { font-family: var(--font-serif); font-size: 17px; line-height: 28px; font-weight: 400; }
